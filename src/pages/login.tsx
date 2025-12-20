@@ -3,7 +3,6 @@ import * as React from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Eye, EyeOff } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 
 const Login = () => {
@@ -15,13 +14,10 @@ const Login = () => {
   }, [location.pathname]);
 
   const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
   const [registerConfirmPassword, setRegisterConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
 
   React.useEffect(() => {
     // Reset the shared password visibility when switching tabs.
-    setShowPassword(false);
   }, [mode]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -30,14 +26,12 @@ const Login = () => {
     if (mode === "login") {
       console.log("Login attempted with:", {
         username,
-        password,
       });
       return;
     }
 
     console.log("Register attempted with:", {
       username,
-      password,
       confirmPassword: registerConfirmPassword,
     });
     // Placeholder: after "register", bounce back to login.
@@ -56,32 +50,6 @@ const Login = () => {
           />
         </div>
 
-        <div className="login-field">
-          <label htmlFor="password" className="input-label">
-            Password
-          </label>
-          <div className="password-wrapper">
-            <Input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="input-field input-field-with-icon"
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-              required
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((v) => !v)}
-              className="password-toggle"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-            >
-              {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-
         {mode === "register" && (
           <div className="login-field">
             <label htmlFor="confirmPassword" className="input-label">
@@ -89,7 +57,7 @@ const Login = () => {
             </label>
             <Input
               id="confirmPassword"
-              type={showPassword ? "text" : "password"}
+              type="password"
               placeholder="Confirm your password"
               value={registerConfirmPassword}
               onChange={(e) => setRegisterConfirmPassword(e.target.value)}
