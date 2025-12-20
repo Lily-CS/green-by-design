@@ -53,14 +53,14 @@ const Login = () => {
           <div className="login-tabs">
           <Link
             to="/login"
-            className={mode === "login" ? "login-tab login-tab-active" : "login-tab"}
+            className="login-tab"
             aria-selected={mode === "login"}
           >
             Login
           </Link>
           <Link
             to="/register"
-            className={mode === "register" ? "login-tab login-tab-active" : "login-tab"}
+            className="login-tab"
             aria-selected={mode === "register"}
           >
             Register

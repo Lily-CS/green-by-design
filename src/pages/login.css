@@ -37,7 +37,7 @@
   color: #e2e8f0;
 }
 
-.login-tab-active {
+.login-tab[aria-selected="true"] {
   color: #34d399;
   border-bottom-color: #34d399;
 }
