@@ -1,5 +1,6 @@
 
 import * as React from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -7,7 +8,6 @@ import { Eye, EyeOff } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 
 const Login = () => {
-  const { useState } = React;
   const location = useLocation();
   const [redirectTo, setRedirectTo] = useState<string | null>(null);
 
