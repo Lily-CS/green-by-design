@@ -78,7 +78,6 @@ const Login = () => {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="password-toggle"
-              aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? (
                 <EyeOff className="w-5 h-5" />
