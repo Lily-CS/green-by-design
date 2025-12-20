@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 /* Carbon Footprint Tracker Design System */
+@import "./pages/login.css";
 
 @layer base {
   :root {

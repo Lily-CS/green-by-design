@@ -1,92 +1,134 @@
 
+import * as React from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import "./Login.css";
+import { Link, Navigate, useLocation } from "react-router-dom";
 
 const Login = () => {
+  const location = useLocation();
+  const [redirectTo, setRedirectTo] = useState<string | null>(null);
+
+  const mode = React.useMemo<"login" | "register">(() => {
+    return location.pathname === "/register" ? "register" : "login";
+  }, [location.pathname]);
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [registerConfirmPassword, setRegisterConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const navigate = useNavigate();
 
-  const handleLogin = () => {
-    console.log("Login attempted with:", { username, password });
-  };
+  React.useEffect(() => {
+    // Reset the shared password visibility when switching tabs.
+    setShowPassword(false);
+  }, [mode]);
 
-  const handleRegister = () => {
-    navigate("/register");
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (mode === "login") {
+      console.log("Login attempted with:", {
+        username,
+        password,
+      });
+      return;
+    }
+
+    console.log("Register attempted with:", {
+      username,
+      password,
+      confirmPassword: registerConfirmPassword,
+    });
+    // Placeholder: after "register", bounce back to login.
+    setRedirectTo("/login");
   };
 
   return (
-    <div className="login-container">
-      <div className="login-box">
-        <div className="login-tabs">
-          <button className="login-tab-active">Login</button>
-          <button onClick={handleRegister} className="login-tab">
-            Register
-          </button>
+    <>
+      {redirectTo ? <Navigate to={redirectTo} replace /> : null}
+      <form onSubmit={handleSubmit} className="login-form">
+        <div className="login-field">
+          <Input
+            id="username"
+            type="text"
+            placeholder="Enter your username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="input-field"
+            autoComplete={mode === "login" ? "username" : "username"}
+            required
+          />
         </div>
 
-        <h1 className="login-heading">Welcome Back!</h1>
-
-        <div className="space-y-6">
-          <div>
-            <label htmlFor="username" className="input-label">
-              Username
-            </label>
+        <div className="login-field">
+          <label htmlFor="password" className="input-label">
+            Password
+          </label>
+          <div style={{ position: "relative" }}>
             <Input
-              id="username"
-              type="text"
-              placeholder="Enter your username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               className="input-field"
             />
-          </div>
-
-          <div>
-            <label htmlFor="password" className="input-label">
-              Password
-            </label>
-            <div style={{ position: "relative" }}>
-              <Input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="input-field"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="password-toggle"
-              >
-                {showPassword ? (
-                  <EyeOff className="w-5 h-5" />
-                ) : (
-                  <Eye className="w-5 h-5" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          <Button onClick={handleLogin} className="login-button" size="lg">
-            Login
-          </Button>
-
-          <div className="register-link">
-            <p>
-              Don't have an account?{" "}
-              <button onClick={handleRegister}>Register</button>
-            </p>
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="password-toggle"
+            >
+              {showPassword ? (
+                <EyeOff className="w-5 h-5" />
+              ) : (
+                <Eye className="w-5 h-5" />
+              )}
+            </button>
           </div>
         </div>
-      </div>
-    </div>
+
+        {mode === "register" && (
+          <div className="login-field">
+            <label htmlFor="confirmPassword" className="input-label">
+              Confirm Password
+            </label>
+            <Input
+              id="confirmPassword"
+              type="password"
+              placeholder="Confirm your password"
+              value={registerConfirmPassword}
+              onChange={(e) => setRegisterConfirmPassword(e.target.value)}
+              className="input-field"
+              autoComplete="new-password"
+              required
+            />
+          </div>
+        )}
+
+        <Button type="submit" className="login-button">
+          {mode === "login" ? "Login" : "Register"}
+        </Button>
+
+        <div className="register-link">
+          {mode === "login" ? (
+            <p>
+              Don't have an account?{" "}
+              <Link to="/register" className="register-cta">
+                Register
+              </Link>
+            </p>
+          ) : (
+            <p>
+              Already have an account?{" "}
+              <Link to="/login" className="register-cta">
+                Login
+              </Link>
+            </p>
+          )}
+        </div>
+      </form>
+    </>
   );
 };
 

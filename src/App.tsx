@@ -20,6 +20,7 @@ const App = () => (
           {/* Public route without layout */}
           <Route path="/" element={<Login />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Login />} />
 
           {/* Protected routes inside layout */}
           <Route element={<ModernLayout> <Outlet /></ModernLayout>}>
