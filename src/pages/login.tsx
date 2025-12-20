@@ -47,8 +47,6 @@ const Login = () => {
   return (
     <>
       {redirectTo ? <Navigate to={redirectTo} replace /> : null}
-      <h1 className="login-heading">{mode === "login" ? "Welcome Back!" : "Create Account"}</h1>
-
       <form onSubmit={handleSubmit} className="login-form">
         <div className="login-field">
           <label htmlFor="username" className="input-label">
