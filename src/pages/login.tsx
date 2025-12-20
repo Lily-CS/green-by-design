@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from "react";
+import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -10,18 +10,18 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const mode = useMemo<"login" | "register">(() => {
+  const mode = React.useMemo<"login" | "register">(() => {
     return location.pathname === "/register" ? "register" : "login";
   }, [location.pathname]);
 
-  const [loginUsername, setLoginUsername] = useState("");
-  const [loginPassword, setLoginPassword] = useState("");
-  const [registerUsername, setRegisterUsername] = useState("");
-  const [registerPassword, setRegisterPassword] = useState("");
-  const [registerConfirmPassword, setRegisterConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [loginUsername, setLoginUsername] = React.useState("");
+  const [loginPassword, setLoginPassword] = React.useState("");
+  const [registerUsername, setRegisterUsername] = React.useState("");
+  const [registerPassword, setRegisterPassword] = React.useState("");
+  const [registerConfirmPassword, setRegisterConfirmPassword] = React.useState("");
+  const [showPassword, setShowPassword] = React.useState(false);
 
-  useEffect(() => {
+  React.useEffect(() => {
     // Reset the shared password visibility when switching tabs.
     setShowPassword(false);
   }, [mode]);
