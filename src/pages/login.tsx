@@ -49,9 +49,6 @@ const Login = () => {
       {redirectTo ? <Navigate to={redirectTo} replace /> : null}
       <form onSubmit={handleSubmit} className="login-form">
         <div className="login-field">
-          <label htmlFor="username" className="input-label">
-            Username
-          </label>
           <Input
             id="username"
             type="text"
