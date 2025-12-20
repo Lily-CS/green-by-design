@@ -7,19 +7,18 @@ import { Eye, EyeOff } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 
 const Login = () => {
+  const { useState } = React;
   const location = useLocation();
-  const [redirectTo, setRedirectTo] = React.useState<string | null>(null);
+  const [redirectTo, setRedirectTo] = useState<string | null>(null);
 
   const mode = React.useMemo<"login" | "register">(() => {
     return location.pathname === "/register" ? "register" : "login";
   }, [location.pathname]);
 
-  const [loginUsername, setLoginUsername] = React.useState("");
-  const [loginPassword, setLoginPassword] = React.useState("");
-  const [registerUsername, setRegisterUsername] = React.useState("");
-  const [registerPassword, setRegisterPassword] = React.useState("");
-  const [registerConfirmPassword, setRegisterConfirmPassword] = React.useState("");
-  const [showPassword, setShowPassword] = React.useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [registerConfirmPassword, setRegisterConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   React.useEffect(() => {
     // Reset the shared password visibility when switching tabs.
@@ -31,15 +30,15 @@ const Login = () => {
 
     if (mode === "login") {
       console.log("Login attempted with:", {
-        username: loginUsername,
-        password: loginPassword,
+        username,
+        password,
       });
       return;
     }
 
     console.log("Register attempted with:", {
-      username: registerUsername,
-      password: registerPassword,
+      username,
+      password,
       confirmPassword: registerConfirmPassword,
     });
     // Placeholder: after "register", bounce back to login.
@@ -91,10 +90,8 @@ const Login = () => {
               id="username"
               type="text"
               placeholder="Enter your username"
-              value={mode === "login" ? loginUsername : registerUsername}
-              onChange={(e) =>
-                mode === "login" ? setLoginUsername(e.target.value) : setRegisterUsername(e.target.value)
-              }
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               className="h-12 bg-white/10 border-white/10 text-white placeholder:text-slate-400 focus-visible:ring-emerald-400"
               autoComplete={mode === "login" ? "username" : "username"}
               required
@@ -110,10 +107,8 @@ const Login = () => {
                 id="password"
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
-                value={mode === "login" ? loginPassword : registerPassword}
-                onChange={(e) =>
-                  mode === "login" ? setLoginPassword(e.target.value) : setRegisterPassword(e.target.value)
-                }
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 className="h-12 bg-white/10 border-white/10 text-white placeholder:text-slate-400 pr-12 focus-visible:ring-emerald-400"
                 autoComplete={mode === "login" ? "current-password" : "new-password"}
                 required
