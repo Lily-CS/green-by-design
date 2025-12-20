@@ -25,9 +25,7 @@
 .login-tab {
   display: block;
   text-align: center;
-  padding: 1.25rem 0;
   font-weight: 500;
-  color: #94a3b8;
   text-decoration: none;
   border-bottom: 2px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
