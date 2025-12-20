@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import "./login.css";
 
 const Login = () => {
   const location = useLocation();
@@ -72,24 +71,24 @@ const Login = () => {
           <form onSubmit={handleSubmit} className="login-form">
             <div className="login-field">
               <label htmlFor="username" className="input-label">
-              Username
-            </label>
-            <Input
-              id="username"
-              type="text"
-              placeholder="Enter your username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="input-field"
-              autoComplete={mode === "login" ? "username" : "username"}
-              required
-            />
+                Username
+              </label>
+              <Input
+                id="username"
+                type="text"
+                placeholder="Enter your username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="input-field"
+                autoComplete={mode === "login" ? "username" : "username"}
+                required
+              />
             </div>
 
             <div className="login-field">
               <label htmlFor="password" className="input-label">
-              Password
-            </label>
+                Password
+              </label>
               <div className="password-wrapper">
               <Input
                 id="password"
@@ -115,18 +114,18 @@ const Login = () => {
             {mode === "register" && (
               <div className="login-field">
                 <label htmlFor="confirmPassword" className="input-label">
-                Confirm Password
-              </label>
-              <Input
-                id="confirmPassword"
-                type={showPassword ? "text" : "password"}
-                placeholder="Confirm your password"
-                value={registerConfirmPassword}
-                onChange={(e) => setRegisterConfirmPassword(e.target.value)}
-                className="input-field"
-                autoComplete="new-password"
-                required
-              />
+                  Confirm Password
+                </label>
+                <Input
+                  id="confirmPassword"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Confirm your password"
+                  value={registerConfirmPassword}
+                  onChange={(e) => setRegisterConfirmPassword(e.target.value)}
+                  className="input-field"
+                  autoComplete="new-password"
+                  required
+                />
               </div>
             )}
 
@@ -137,17 +136,17 @@ const Login = () => {
             <div className="register-link">
               {mode === "login" ? (
                 <p>
-                Don't have an account?{" "}
-                <Link to="/register" className="register-cta">
-                  Register
-                </Link>
+                  Don't have an account?{" "}
+                  <Link to="/register" className="register-cta">
+                    Register
+                  </Link>
                 </p>
               ) : (
                 <p>
-                Already have an account?{" "}
-                <Link to="/login" className="register-cta">
-                  Login
-                </Link>
+                  Already have an account?{" "}
+                  <Link to="/login" className="register-cta">
+                    Login
+                  </Link>
                 </p>
               )}
             </div>
