@@ -3,9 +3,9 @@ import * as React from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 import { Eye, EyeOff } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
+import "./login.css";
 
 const Login = () => {
   const location = useLocation();
@@ -48,42 +48,30 @@ const Login = () => {
   return (
     <>
       {redirectTo ? <Navigate to={redirectTo} replace /> : null}
-    <div className="min-h-screen bg-[#1f2a37] flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-[640px]">
-        <div className="grid grid-cols-2 border-b border-white/10 mb-10">
+      <div className="login-container">
+        <div className="login-box">
+          <div className="login-tabs">
           <Link
             to="/login"
-            className={cn(
-              "py-5 text-center font-medium transition-colors",
-              mode === "login"
-                ? "text-emerald-400 border-b-2 border-emerald-400"
-                : "text-slate-400 hover:text-slate-200"
-            )}
+            className={mode === "login" ? "login-tab login-tab-active" : "login-tab"}
             aria-selected={mode === "login"}
           >
             Login
           </Link>
           <Link
             to="/register"
-            className={cn(
-              "py-5 text-center font-medium transition-colors",
-              mode === "register"
-                ? "text-emerald-400 border-b-2 border-emerald-400"
-                : "text-slate-400 hover:text-slate-200"
-            )}
+            className={mode === "register" ? "login-tab login-tab-active" : "login-tab"}
             aria-selected={mode === "register"}
           >
             Register
           </Link>
-        </div>
+          </div>
 
-        <h1 className="text-center text-4xl font-bold tracking-tight text-white mb-10">
-          {mode === "login" ? "Welcome Back!" : "Create Account"}
-        </h1>
+          <h1 className="login-heading">{mode === "login" ? "Welcome Back!" : "Create Account"}</h1>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label htmlFor="username" className="block text-sm font-medium text-slate-200 mb-2">
+          <form onSubmit={handleSubmit} className="login-form">
+            <div className="login-field">
+              <label htmlFor="username" className="input-label">
               Username
             </label>
             <Input
@@ -92,41 +80,41 @@ const Login = () => {
               placeholder="Enter your username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="h-12 bg-white/10 border-white/10 text-white placeholder:text-slate-400 focus-visible:ring-emerald-400"
+              className="input-field"
               autoComplete={mode === "login" ? "username" : "username"}
               required
             />
-          </div>
+            </div>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-slate-200 mb-2">
+            <div className="login-field">
+              <label htmlFor="password" className="input-label">
               Password
             </label>
-            <div className="relative">
+              <div className="password-wrapper">
               <Input
                 id="password"
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-12 bg-white/10 border-white/10 text-white placeholder:text-slate-400 pr-12 focus-visible:ring-emerald-400"
+                className="input-field input-field-with-icon"
                 autoComplete={mode === "login" ? "current-password" : "new-password"}
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white transition-colors"
+                className="password-toggle"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
             </div>
-          </div>
+            </div>
 
-          {mode === "register" && (
-            <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-200 mb-2">
+            {mode === "register" && (
+              <div className="login-field">
+                <label htmlFor="confirmPassword" className="input-label">
                 Confirm Password
               </label>
               <Input
@@ -135,40 +123,37 @@ const Login = () => {
                 placeholder="Confirm your password"
                 value={registerConfirmPassword}
                 onChange={(e) => setRegisterConfirmPassword(e.target.value)}
-                className="h-12 bg-white/10 border-white/10 text-white placeholder:text-slate-400 focus-visible:ring-emerald-400"
+                className="input-field"
                 autoComplete="new-password"
                 required
               />
-            </div>
-          )}
+              </div>
+            )}
 
-          <Button
-            type="submit"
-            className="w-full h-14 rounded-lg text-lg font-semibold bg-emerald-400 hover:bg-emerald-500 text-slate-950"
-          >
-            {mode === "login" ? "Login" : "Register"}
-          </Button>
+            <Button type="submit" className="login-button">
+              {mode === "login" ? "Login" : "Register"}
+            </Button>
 
-          <div className="text-center text-sm text-slate-300 pt-2">
-            {mode === "login" ? (
-              <span>
+            <div className="register-link">
+              {mode === "login" ? (
+                <p>
                 Don't have an account?{" "}
-                <Link to="/register" className="text-emerald-400 hover:text-emerald-300">
+                <Link to="/register" className="register-cta">
                   Register
                 </Link>
-              </span>
-            ) : (
-              <span>
+                </p>
+              ) : (
+                <p>
                 Already have an account?{" "}
-                <Link to="/login" className="text-emerald-400 hover:text-emerald-300">
+                <Link to="/login" className="register-cta">
                   Login
                 </Link>
-              </span>
-            )}
-          </div>
-        </form>
+                </p>
+              )}
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
     </>
   );
 };
