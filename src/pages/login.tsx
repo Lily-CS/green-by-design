@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Eye, EyeOff } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 
 const Login = () => {
-  const navigate = useNavigate();
   const location = useLocation();
+  const [redirectTo, setRedirectTo] = React.useState<string | null>(null);
 
   const mode = React.useMemo<"login" | "register">(() => {
     return location.pathname === "/register" ? "register" : "login";
@@ -25,9 +25,6 @@ const Login = () => {
     // Reset the shared password visibility when switching tabs.
     setShowPassword(false);
   }, [mode]);
-
-  const goLogin = () => navigate("/login");
-  const goRegister = () => navigate("/register");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,27 +43,29 @@ const Login = () => {
       confirmPassword: registerConfirmPassword,
     });
     // Placeholder: after "register", bounce back to login.
-    goLogin();
+    setRedirectTo("/login");
   };
 
   return (
+    <>
+      {redirectTo ? <Navigate to={redirectTo} replace /> : null}
     <div className="min-h-screen bg-[#1f2a37] flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-[640px]">
         <div className="grid grid-cols-2 border-b border-white/10 mb-10">
-          <button
-            type="button"
-            onClick={goLogin}
+          <Link
+            to="/login"
             className={cn(
               "py-5 text-center font-medium transition-colors",
-              mode === "login" ? "text-emerald-400 border-b-2 border-emerald-400" : "text-slate-400 hover:text-slate-200"
+              mode === "login"
+                ? "text-emerald-400 border-b-2 border-emerald-400"
+                : "text-slate-400 hover:text-slate-200"
             )}
             aria-selected={mode === "login"}
           >
             Login
-          </button>
-          <button
-            type="button"
-            onClick={goRegister}
+          </Link>
+          <Link
+            to="/register"
             className={cn(
               "py-5 text-center font-medium transition-colors",
               mode === "register"
@@ -76,7 +75,7 @@ const Login = () => {
             aria-selected={mode === "register"}
           >
             Register
-          </button>
+          </Link>
         </div>
 
         <h1 className="text-center text-4xl font-bold tracking-tight text-white mb-10">
@@ -159,22 +158,23 @@ const Login = () => {
             {mode === "login" ? (
               <span>
                 Don't have an account?{" "}
-                <button type="button" onClick={goRegister} className="text-emerald-400 hover:text-emerald-300">
+                <Link to="/register" className="text-emerald-400 hover:text-emerald-300">
                   Register
-                </button>
+                </Link>
               </span>
             ) : (
               <span>
                 Already have an account?{" "}
-                <button type="button" onClick={goLogin} className="text-emerald-400 hover:text-emerald-300">
+                <Link to="/login" className="text-emerald-400 hover:text-emerald-300">
                   Login
-                </button>
+                </Link>
               </span>
             )}
           </div>
         </form>
       </div>
     </div>
+    </>
   );
 };
 
