@@ -50,11 +50,6 @@ const Login = () => {
       <form onSubmit={handleSubmit} className="login-form">
         <div className="login-field">
           <Input
-            id="username"
-            type="text"
-            placeholder="Enter your username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
             className="input-field"
             autoComplete={mode === "login" ? "username" : "username"}
             required
